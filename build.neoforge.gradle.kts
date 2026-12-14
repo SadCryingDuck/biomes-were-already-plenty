@@ -66,7 +66,6 @@ val expansions = mapOf(
     "version" to version.toString(),
     "minecraft" to prop("mod.mc_compat"),
     "java" to javaVersion.toString(),
-    "icon_key" to if (sc.current.parsed >= "26.2") "iconFile" else "logoFile",
 )
 
 tasks.processResources {
