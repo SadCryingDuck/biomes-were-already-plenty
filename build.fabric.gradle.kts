@@ -3,7 +3,7 @@ plugins {
     id("com.modrinth.minotaur")
 }
 
-fun prop(key: String): String = sc.properties.get<String>(key)
+fun prop(key: String): String = sc.properties.get(key)
 
 val minecraftVersion = sc.current.version
 val javaVersion = when {
@@ -77,7 +77,7 @@ modrinth {
     token = providers.environmentVariable("MODRINTH_TOKEN")
     projectId = "d6x6KYTn"
     versionNumber = "$version-fabric"
-    versionName = "$version-fabric"
+    versionName = "${prop("mod.version")} (Fabric $minecraftVersion)"
     versionType = providers.environmentVariable("VERSION_TYPE").orElse("release")
     changelog = providers.environmentVariable("CHANGELOG_FILE").map { rootProject.file(it).readText() }.orElse("")
     file = loomx.modJar.flatMap { it.archiveFile }

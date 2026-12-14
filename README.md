@@ -4,8 +4,8 @@ Client-side mod that stops the Anomaly block from Biomes O' Plenty flickering an
 
 | Loader   | Minecraft versions                                      |
 |----------|---------------------------------------------------------|
-| Fabric   | 1.20.1, 1.20.4, 1.20.6, 1.21 to 1.21.11, 26.1.2 to 26.3 |
-| NeoForge | 1.20.4, 1.20.6, 1.21 to 1.21.11, 26.1.2 to 26.3         |
+| Fabric   | 1.20.1, 1.20.4, 1.20.6, 1.21 to 1.21.11, 26.1.2 to 26.4 |
+| NeoForge | 1.20.4, 1.20.6, 1.21 to 1.21.11, 26.1.2 to 26.4         |
 | Forge    | 1.20.1, 1.20.6, 1.21 to 1.21.4                          |
 
 > No 1.21.2, 26.1 or 26.1.1 versions exist since Biomes O' Plenty has no release for them. Forge stops at 1.21.4 since cloth config has no forge release after it :sob:

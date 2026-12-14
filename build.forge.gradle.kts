@@ -1,10 +1,11 @@
 plugins {
+    java
     id("net.minecraftforge.gradle")
     id("com.modrinth.minotaur")
     id("minecraft-mutex")
 }
 
-fun prop(key: String): String = sc.properties.get<String>(key)
+fun prop(key: String): String = sc.properties.get(key)
 
 val minecraftVersion = sc.current.version
 val javaVersion = if (sc.current.parsed >= "1.20.5") 21 else 17
@@ -93,7 +94,7 @@ modrinth {
     token = providers.environmentVariable("MODRINTH_TOKEN")
     projectId = "d6x6KYTn"
     versionNumber = "$version-forge"
-    versionName = "$version-forge"
+    versionName = "${prop("mod.version")} (Forge $minecraftVersion)"
     versionType = providers.environmentVariable("VERSION_TYPE").orElse("release")
     changelog = providers.environmentVariable("CHANGELOG_FILE").map { rootProject.file(it).readText() }.orElse("")
     file = tasks.jar.flatMap { it.archiveFile }

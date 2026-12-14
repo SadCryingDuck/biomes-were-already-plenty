@@ -10,15 +10,15 @@ pluginManagement {
 
     plugins {
         id("com.modrinth.minotaur") version "2.+"
-        id("net.neoforged.moddev") version "2.0.148"
-        id("net.neoforged.moddev.legacyforge") version "2.0.148"
-        id("net.minecraftforge.gradle") version "7.0.40"
+        id("net.neoforged.moddev") version "2.0.150"
+        id("net.neoforged.moddev.legacyforge") version "2.0.150"
+        id("net.minecraftforge.gradle") version "7.0.41"
     }
 }
 
 plugins {
-    id("dev.kikugie.stonecutter") version "0.9.8"
-    id("dev.kikugie.loom-back-compat") version "0.4.2"
+    id("dev.kikugie.stonecutter") version "0.10.1"
+    id("dev.kikugie.loom-back-compat") version "0.4.3"
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
@@ -46,6 +46,7 @@ stonecutter {
         match("26.1.2", "fabric", "neoforge")
         match("26.2", "fabric", "neoforge")
         match("26.3", "fabric", "neoforge")
+        match("26.4", "fabric", "neoforge")
         vcsVersion = "1.21.1-fabric"
     }
 }
