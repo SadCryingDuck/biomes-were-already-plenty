@@ -19,5 +19,6 @@ stonecutter parameters {
 }
 
 stonecutter tasks {
-    order("modrinth")
+    val uploadOrder = listOf("forge", "neoforge", "fabric")
+    order("modrinth", versionComparator.thenComparing { node -> uploadOrder.indexOf(node.metadata.project.substringAfter('-')) })
 }
