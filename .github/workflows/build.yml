@@ -32,20 +32,38 @@ jobs:
       - name: setup gradle
         uses: gradle/actions/setup-gradle@v6
         with:
-          cache-provider: basic
-      - name: cache minecraft
-        uses: actions/cache@v6
+          cache-disabled: true
+      - name: restore gradle cache
+        id: gradle-cache
+        uses: actions/cache/restore@v6
         with:
           path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/caches/fabric-loom
+            ~/.gradle/caches/minecraftforge
+            ~/.gradle/caches/neoformruntime/artifacts
+            ~/.gradle/wrapper
             .gradle/loom-cache
             .gradle/mavenizer
-          key: minecraft-${{ hashFiles('stonecutter.properties.toml', 'settings.gradle.kts') }}
+          key: gradle-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties', 'settings.gradle.kts', 'stonecutter.properties.toml', '*.gradle.kts', 'buildSrc/**') }}
+          restore-keys: gradle-
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
-      - name: report cache sizes
-        run: du -sh ~/.gradle/caches/* ~/.gradle/wrapper .gradle/* 2>/dev/null | sort -rh
+      - name: save gradle cache
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/caches/fabric-loom
+            ~/.gradle/caches/minecraftforge
+            ~/.gradle/caches/neoformruntime/artifacts
+            ~/.gradle/wrapper
+            .gradle/loom-cache
+            .gradle/mavenizer
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
