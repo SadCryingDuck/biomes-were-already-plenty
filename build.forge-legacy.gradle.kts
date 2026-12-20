@@ -111,6 +111,12 @@ modrinth {
     }
 }
 
+tasks.named("modrinth") {
+    val modVersion = prop("mod.version")
+    val releaseVersion = providers.environmentVariable("RELEASE_VERSION")
+    onlyIf("the release is for mod version $modVersion") { releaseVersion.map { it == modVersion }.getOrElse(true) }
+}
+
 tasks.named("modrinthSyncBody") {
     enabled = false
 }

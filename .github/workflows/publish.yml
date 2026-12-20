@@ -16,15 +16,17 @@ jobs:
         uses: actions/checkout@v6
       - name: validate gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
-      - name: verify tag matches mod version
+      - name: verify tag matches a mod version
+        id: release
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          MOD_VERSION=$(grep '^mod.version' stonecutter.properties.toml | cut -d'"' -f2)
-          if [[ "$TAG" != "v$MOD_VERSION" ]]; then
-            echo "::error::tag $TAG does not match mod.version $MOD_VERSION in stonecutter.properties.toml"
+          VERSION="${TAG#v}"
+          if ! grep -qx "mod.version = \"$VERSION\"" stonecutter.properties.toml; then
+            echo "::error::no mod.version in stonecutter.properties.toml matches tag $TAG"
             exit 1
           fi
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
       - name: setup jdk
         uses: actions/setup-java@v5
         with:
@@ -75,9 +77,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.release.outputs.version }}
         run: |
-          MOD_VERSION=$(grep '^mod.version' stonecutter.properties.toml | cut -d'"' -f2)
-          awk -v heading="## $MOD_VERSION" '
+          awk -v heading="## $VERSION" '
             $0 == heading { found = 1; next }
             found && /^## / { exit }
             found { lines[++n] = $0 }
@@ -87,7 +89,7 @@ jobs:
               for (i = first; i <= last; i++) print lines[i]
             }' CHANGELOG.md > release-notes.md
           if [[ ! -s release-notes.md ]]; then
-            echo "::error::CHANGELOG.md has no section for $MOD_VERSION"
+            echo "::error::CHANGELOG.md has no section for $VERSION"
             exit 1
           fi
           echo >> release-notes.md
@@ -102,10 +104,11 @@ jobs:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           VERSION_TYPE: ${{ steps.version_type.outputs.type }}
           CHANGELOG_FILE: release-notes.md
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
       - name: create github release
         uses: softprops/action-gh-release@v3
         with:
-          files: versions/*/build/libs/*.jar
+          files: versions/*/build/libs/*-${{ steps.release.outputs.version }}+*.jar
           fail_on_unmatched_files: true
           prerelease: ${{ steps.version_type.outputs.type != 'release' }}
           body_path: release-notes.md

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Added support for 26.4.1 on Fabric and Neoforge
+
 ## 1.3.0
 
 - Added support for 26.4 on Fabric and Neoforge

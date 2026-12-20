@@ -10,15 +10,15 @@ pluginManagement {
 
     plugins {
         id("com.modrinth.minotaur") version "2.+"
-        id("net.neoforged.moddev") version "2.0.150"
-        id("net.neoforged.moddev.legacyforge") version "2.0.150"
-        id("net.minecraftforge.gradle") version "7.0.41"
+        id("net.neoforged.moddev") version "2.0.151"
+        id("net.neoforged.moddev.legacyforge") version "2.0.151"
+        id("net.minecraftforge.gradle") version "7.0.42"
     }
 }
 
 plugins {
     id("dev.kikugie.stonecutter") version "0.10.1"
-    id("dev.kikugie.loom-back-compat") version "0.4.3"
+    id("dev.kikugie.loom-back-compat") version "0.4.4"
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 

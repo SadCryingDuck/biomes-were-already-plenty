@@ -31,7 +31,7 @@ sourceSets.main {
 }
 
 dependencies {
-    minecraft("com.mojang:minecraft:$minecraftVersion")
+    minecraft("com.mojang:minecraft:${sc.properties.getOrNull("deps.minecraft") ?: minecraftVersion}")
     loomx.applyMojangMappings()
 
     modImplementation("net.fabricmc:fabric-loader:${prop("deps.fabric_loader")}")
@@ -90,6 +90,12 @@ modrinth {
         optional.project("modmenu")
         optional.project("biomes-o-plenty")
     }
+}
+
+tasks.named("modrinth") {
+    val modVersion = prop("mod.version")
+    val releaseVersion = providers.environmentVariable("RELEASE_VERSION")
+    onlyIf("the release is for mod version $modVersion") { releaseVersion.map { it == modVersion }.getOrElse(true) }
 }
 
 tasks.named("modrinthSyncBody") {
